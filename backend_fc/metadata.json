@@ -1,0 +1,8 @@
+{
+  "name": "AI Forecasting Application",
+  "description": "An automated machine learning forecasting platform. Upload CSV datasets, auto-detect time-series patterns, train and compare candidate models, and generate future forecasts with AI-driven business insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Brand — Microsoft/Power BI blue, spent on primary actions and the
+     forecast line, not smeared across every surface */
+  --color-primary: #185ABD;
+  --color-primary-dark: #114A8B;
+  --color-secondary: #201F1E;
+
+  /* Whole dashboard is light now — sidebar, canvas and cards all sit
+     on the same light surface family, differentiated by subtle tone
+     and borders rather than dark blocks */
+  --color-sidebar: #FFFFFF;
+  --color-sidebar-hover: #F3F2F1;
+  --color-sidebar-text: #201F1E;
+  --color-sidebar-text-light: #605E5C;
+
+  --color-background-custom: #F3F2F1;
+  --color-card-custom: #FFFFFF;
+
+  --color-text-custom: #201F1E;
+  --color-text-light-custom: #605E5C;
+
+  --color-success-custom: #22C55E;
+  --color-warning-custom: #F59E0B;
+  --color-danger-custom: #EF4444;
+
+  --color-border-custom: #E1DFDD;
+
+  /* Confidence-band ramp — now blue to match the new brand accent */
+  --color-forecast-near: #185ABD;
+  --color-forecast-far: rgba(24, 90, 189, 0.04);
+
+  /* Remap standard tailwind helper colors to real blue (matches brand now) */
+  --color-blue-50: #EFF6FC;
+  --color-blue-100: #DEECF9;
+  --color-blue-200: #C7E0F4;
+  --color-blue-400: #2B88D8;
+  --color-blue-500: #185ABD;
+  --color-blue-600: #114A8B;
+  --color-blue-700: #0C3B6E;
+  --color-blue-800: #0A2C52;
+  --color-blue-900: #061B33;
+  --color-blue-950: #03101F;
+
+  /* Slate scale flipped back to conventional light-mode order:
+     50 = lightest surface, 900/950 = darkest text */
+  --color-slate-50: #FAFAFA;
+  --color-slate-100: #F3F2F1;
+  --color-slate-200: #E1DFDD;
+  --color-slate-300: #C8C6C4;
+  --color-slate-400: #A19F9D;
+  --color-slate-500: #605E5C;
+  --color-slate-600: #484644;
+  --color-slate-700: #323130;
+  --color-slate-800: #201F1E;
+  --color-slate-900: #14130F;
+  --color-slate-950: #0B0A08;
+
+  --color-emerald-500: #22C55E;
+  --color-emerald-600: #22C55E;
+  --color-amber-400: #F59E0B;
+  --color-amber-500: #F59E0B;
+  --color-rose-500: #EF4444;
+  --color-rose-600: #EF4444;
+
+  --color-brand-50: #EFF6FC;
+  --color-brand-100: #DEECF9;
+  --color-brand-500: #185ABD;
+  --color-brand-600: #114A8B;
+  --color-brand-700: #0C3B6E;
+
+  /* Decorative-only gradient (hero/marketing sections), pulled from
+     the Power BI reference — not used in dashboard UI chrome */
+  --color-accent-gradient-start: #FFC83D;
+  --color-accent-gradient-mid: #F2711C;
+  --color-accent-gradient-end: #D83B01;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-[#201F1E] bg-[#F3F2F1] transition-colors duration-300;
+  }
+}
+
+/* Tabular/mono treatment for metric values — digits align, reads
+   like an instrument readout instead of generic bold Inter */
+.metric-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

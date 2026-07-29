@@ -1,0 +1,6 @@
+{
+  "name": "ForecastIQ AI",
+  "description": "AI-Powered Business Forecasting & Decision Intelligence Platform with automated ML prediction models, customizable data syncs, and responsive analytics widgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
